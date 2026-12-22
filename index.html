@@ -91,6 +91,16 @@
   footer a{color:#64748b;text-decoration:none}
   footer a:hover{text-decoration:underline}
   footer .sep{color:#cbd5e1}
+  footer button.linklike{background:none;border:0;padding:0;font:inherit;color:#64748b;cursor:pointer}
+  footer button.linklike:hover{text-decoration:underline}
+  .analytics-banner{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:min(700px,calc(100% - 32px));z-index:50;display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#fff;border:1px solid #dbe4f0;border-radius:16px;padding:14px 16px;box-shadow:0 18px 50px rgba(15,23,42,.22);color:#334155;text-align:left}
+  .analytics-banner[hidden]{display:none}
+  .analytics-banner .ab-text{flex:1 1 340px;font-size:13px;line-height:1.5}
+  .analytics-banner .ab-text strong{display:block;color:#0f172a;font-size:13.5px;margin-bottom:2px}
+  .analytics-banner .ab-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .analytics-banner button{font:inherit;font-size:12.5px;font-weight:650;border-radius:10px;padding:8px 12px;cursor:pointer;border:1px solid #cbd5e1;background:#fff;color:#334155}
+  .analytics-banner button.primary{background:#2563eb;border-color:#2563eb;color:#fff}
+  .analytics-banner a{font-size:12px;color:#64748b}
   @media (max-width:760px){
     .hero{padding:24px 0 70px}
     .step-primary,.two-col{grid-template-columns:1fr}
@@ -209,9 +219,24 @@
     <span class="sep">·</span>
     <a href="mailto:burkovaleksandr12@gmail.com">Support</a>
     <span class="sep">·</span>
+    <button id="welcomeAnalyticsSettings" class="linklike" type="button">Analytics settings</button>
+    <span class="sep">·</span>
     <span>AI Metadata Cleaner</span>
   </nav>
   <div>Local image metadata cleaner for Chrome. No images are uploaded.</div>
 </footer>
+
+<div id="analyticsBanner" class="analytics-banner" role="region" aria-label="Optional analytics" hidden>
+  <div class="ab-text">
+    <strong>Optional analytics</strong>
+    Help us count how many people opened this page after installing AI Metadata Cleaner. Only an anonymous event is sent — no file names, image contents or personal details. You can change this later in Analytics settings.
+  </div>
+  <div class="ab-actions">
+    <button id="welcomeAnalyticsAllow" class="primary" type="button">Allow analytics</button>
+    <button id="welcomeAnalyticsDeny" type="button">No thanks</button>
+    <a href="https://docs.google.com/document/d/e/2PACX-1vT2HbLimeU74M6KbbODyeZr-1Ko3Muz3sX5Jr6xnqeng6p7Tlu5Lmgi5lY-QvRK-XgZbzyGIRsd2pZa/pub" target="_blank" rel="noopener">Privacy policy</a>
+  </div>
+</div>
+<script src="welcome-analytics.js" defer></script>
 </body>
 </html>
